@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Passport register</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<style>
+body{margin:0;font:15px/1.45 "Segoe UI",system-ui,sans-serif;background:#eef1f4;color:#17202b}
+header{background:#0f4c3a;color:#fff;border-bottom:4px solid #c9a24b;padding:12px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}h1{font-size:19px;margin:0;flex:1}
+main{max-width:1200px;margin:auto;padding:16px}input,select,button{font:inherit;padding:8px 10px;border:1px solid #c5ced7;border-radius:5px;background:#fff;color:#17202b;max-width:100%;box-sizing:border-box}
+button{cursor:pointer}.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}.scroll{overflow-x:auto;background:#fff}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;text-align:left;border-bottom:1px solid #d5dce3;vertical-align:top}
+dialog{width:min(480px,94vw);border:1px solid #c5ced7;border-radius:6px}label{display:block;font-size:13px;margin-bottom:8px}label input{display:block;width:100%}
+#msg{color:#a12622}[hidden]{display:none!important}
+</style></head><body>
+<header><h1>Passport register</h1><span id="who"></span>
+<span id="nav" hidden><button data-tab="list">Records</button> <button data-tab="users" class="adm">Staff</button> <button data-tab="log" class="adm">Activity</button> <button id="out">Log out</button></span></header>
+<main><p id="msg" role="alert"></p>
+<form id="login" class="bar"><input id="email" type="email" placeholder="Email" autocomplete="username" required><input id="pass" type="password" placeholder="Password" autocomplete="current-password" required><button>Log in</button></form>
+<section id="list" hidden>
+ <div class="bar adm" id="imp" hidden><span>The database is empty. Import your Excel file:</span><input id="file" type="file" accept=".xlsx"></div>
+ <form class="bar" id="find"><input id="q" placeholder="Name, passport, serial or agent"><input id="st" placeholder="Exact passport status"><button>Search</button><button type="button" id="add">Add record</button></form>
+ <div class="bar"><span id="count" style="flex:1"></span><button id="prev">Previous</button><button id="next">Next</button></div>
+ <div class="scroll"><table id="rec"></table></div></section>
+<section id="users" hidden><p>Create accounts in Supabase (Authentication, then Users), then give access here.</p><div class="scroll"><table id="utab"></table></div></section>
+<section id="log" hidden><div class="bar"><button id="newer">Newer</button><button id="older">Older</button></div><div class="scroll"><table id="ltab"></table></div></section>
+<dialog id="dlg"><form id="edit"><div id="fields"></div><button>Save changes</button> <button type="button" id="del" class="adm">Delete record</button> <button type="button" id="close">Close</button><p id="err" role="alert"></p></form></dialog>
+</main><script src="config.js"></script><script src="app.js"></script></body></html>

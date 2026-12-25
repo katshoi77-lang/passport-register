@@ -1,2 +1,2 @@
-const SUPABASE_URL='https://igicbvcwxceqvlmdkfib.supabase.co/rest/v1/';
+const SUPABASE_URL='https://igicbvcwxceqvlmdkfib.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlnaWNidmN3eGNlcXZsbWRrZmliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxOTU0MTYsImV4cCI6MjExMzc3MTQxNn0.gJgFi4UMxUzQ7n29vkDL8SvHIyq_lkwlAa1FoxeS4wA';
